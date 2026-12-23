@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Canasta de Navidad</title>
+<meta name="claude:search" content="Lista de compras navideña con fotos, precios y presupuesto de S/180. Se marca cada producto al ponerlo en el carrito, se cambian cantidades y precios, y se eligen reemplazos. Fondo rojo con carteles amarillos de mercado. También: checklist de supermercado, aguinaldo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--rojo:light-dark(#c4122f,#8d0f25);--bg:light-dark(#fff,#1d0a0e);--ink:light-dark(#2b0a10,#ffeef0);--sua:light-dark(#77434d,#d9a9b1);--lin:light-dark(#f0d5da,#4a2028);--ama:#ffd21f;--fuerte:light-dark(#c4122f,#ff8b9c);--ok:light-dark(#fff3b8,#3d2f0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.precio,.monto{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--rojo);color:#fff;overflow:hidden}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 32px;align-items:end;padding-top:28px}
+h1{font-size:clamp(36px,7vw,64px)}
+header p{margin:10px 0 28px;max-width:38ch}
+.canasta{position:relative;aspect-ratio:10/7;max-width:520px;width:100%;justify-self:center}
+.canasta img{position:absolute;object-fit:contain;object-position:bottom}
+.canasta svg{position:absolute;inset:auto 0 0;width:100%}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;cursor:pointer;background:none}
+:focus-visible{outline:3px solid light-dark(#2b0a10,#fff);outline-offset:2px}
+#barra{position:sticky;top:0;z-index:5;background:var(--ama);color:#2b0a10}
+#barra .w{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:end;padding-block:10px 12px}
+.monto{font-size:30px}
+#queda{text-align:right;font-weight:800}
+.pista{grid-column:1/-1;height:12px;border-radius:6px;background:#e0ae00;overflow:hidden;position:relative}
+.pista i{position:absolute;inset:0 auto 0 0;background:#fff}.pista i+i{background:#c4122f}
+#sub{grid-column:1/-1;font-size:14px}
+#aviso:not(:empty){background:var(--ink);color:var(--bg);padding-block:14px}
+#aviso .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#aviso button{background:var(--ama);color:#2b0a10;padding:8px 14px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 0;align-items:center}
+nav button,.linea{border:2px solid var(--lin);padding:6px 14px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+#msg{font-size:14px;color:var(--sua)}
+h2{font-size:28px;color:var(--fuerte);margin:30px 0 4px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 32px}
+.p{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 14px;padding:14px 8px;border-bottom:2px solid var(--lin);align-content:start}
+.p.ok{background:var(--ok)}
+.p.off .foto,.p.off .txt{opacity:.55}
+.foto{background:#fff;border-radius:10px;height:92px;width:92px;padding:6px;position:relative}
+.foto img{width:100%;height:100%;object-fit:contain;display:block}
+.txt b{display:block;font-weight:800;line-height:1.25}
+.txt span{color:var(--sua);font-size:14px;display:block}
+.precio{font-size:24px;margin-top:6px}.precio small{font:14px Figtree,sans-serif;color:var(--sua);margin-left:6px}
+.acc{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.cant{display:flex;align-items:center;border:2px solid var(--lin);border-radius:10px}
+.cant button{width:42px;font-size:22px;font-weight:800}.cant b{min-width:20px;text-align:center}
+.mark{flex:1;background:var(--rojo);color:#fff;font-weight:800;padding:6px 10px}
+.ok .mark{background:var(--ama);color:#2b0a10}
+.linea{padding:6px 12px}
+dialog{border:0;border-radius:18px 18px 0 0;margin:auto auto 0;width:min(100%,620px);max-width:none;max-height:88dvh;background:var(--bg);color:var(--ink);padding:18px 16px 24px;overflow:auto}
+dialog::backdrop{background:#2b0a10b3}
+dialog h2{margin:0}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 8px}
+.pt input{width:110px;font-size:18px;font-weight:800;min-height:44px;padding:6px 10px;border:2px solid var(--sua);border-radius:10px;background:var(--bg)}
+.op{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 8px;border-top:2px solid var(--lin);border-radius:0}
+.op[aria-pressed=true]{background:var(--ok)}
+.op .foto{width:72px;height:72px}
+.op .d{text-align:right;font-size:14px;color:var(--sua)}.op .d b{display:block;font:22px "Lilita One",Impact,sans-serif;color:var(--ink)}
+footer{background:var(--rojo);color:#fff;margin-top:44px;padding-block:28px}
+footer h2{color:#fff;margin:0 0 8px}footer ul{margin:0;padding-left:20px;max-width:68ch}footer li{margin:6px 0}
+@media(max-width:640px){header .w{grid-template-columns:minmax(0,1fr);padding-top:20px}header p{margin-bottom:6px}.canasta{max-width:330px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div><h1>Canasta de Navidad</h1><p>Marca cada producto cuando esté en el carrito. Si no hay o cuesta más, toca «Cambiar» y elige un reemplazo.</p></div>
+ <div class="canasta" id="canasta" role="img" aria-label="Canasta con arroz, aceite, leche, avena y dulces navideños"></div>
+</div></header>
+<div id="barra"><div class="w" aria-live="polite"><div class="monto" id="total"></div><div id="queda"></div><div class="pista"><i id="b1"></i><i id="b2"></i></div><div id="sub"></div></div></div>
+<div id="aviso"></div>
+<main class="w">
+ <nav aria-label="Filtros"><button data-f="todo">Todo</button><button data-f="falta">Falta</button><button data-f="listo">En el carrito</button><button id="copiar">Copiar lista</button><button id="cero">Empezar de nuevo</button><span id="msg" role="status"></span></nav>
+ <div id="lista"></div>
+</main>
+<footer><div class="w"><h2>En caja</h2><ul>
+ <li>Pregunta antes de llenar el carrito si aceptan tu tarjeta Pluxee y ten a mano el PIN.</li>
+ <li>Si la cuenta pasa de S/180, pide cobrar S/180 con la tarjeta y paga el resto aparte. Si no se puede, saca un producto.</li>
+ <li>Los precios son de vega.pe al 23 de diciembre de 2026 y en tienda pueden variar. Toca «Cambiar» y escribe el precio del anaquel.</li>
+ <li>Lo que marcas se guarda solo en este navegador.</li>
+</ul></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),K='canasta-v1',S=c=>'S/'+(c/100).toFixed(2);
+const cero=()=>Object.fromEntries(PRODUCTOS.map(p=>[p.id,{q:p.q,f:p.o[0][0],ok:false,pr:{}}]));
+let st=cero(),filtro='todo',abierto=null,seguro=null;
+try{const g=JSON.parse(localStorage.getItem(K)||'{}');for(const p of PRODUCTOS){const x=g[p.id];if(x&&p.o.some(o=>o[0]===x.f))st[p.id]={...st[p.id],...x}}}catch(e){}
+const op=p=>p.o.find(o=>o[0]===st[p.id].f),pre=(p,o=op(p))=>st[p.id].pr[o[0]]??o[3],sub=p=>st[p.id].q*pre(p);
+const suma=f=>PRODUCTOS.reduce((t,p)=>t+(f(p)?sub(p):0),0);
+const img=(o)=>`<span class="foto"><img src="img/${o[0]}.webp" alt="" loading="lazy"></span>`;
+
+// Canasta del encabezado: [foto, izquierda %, abajo %, ancho %, alto %, giro]
+$('canasta').innerHTML=[[156804,16,36,22,56,-7],[169965,39,36,14,62,2],[163675,55,36,24,54,6],[179455,72,30,22,42,14],[170118,3,28,22,38,-13],[168971,26,30,15,34,-3],[169951,44,28,19,36,3],[167328,62,27,18,28,-4]]
+ .map(([i,l,b,w,h,r])=>`<img src="img/h${i}.webp" alt="" style="left:${l}%;bottom:${b}%;width:${w}%;height:${h}%;transform:rotate(${r}deg)">`).join('')
+ +`<svg viewBox="0 0 500 160"><defs><pattern id="m" width="40" height="28" patternUnits="userSpaceOnUse"><path fill="#d99a3d" d="M0 0h40v28H0z"/><path fill="#eeb65a" d="M1 2h18v11H1zM21 16h18v11H21z"/><path fill="#b8782a" d="M21 2h18v11H21zM1 16h18v11H1z"/></pattern></defs><path fill="url(#m)" d="M22 22h456l-40 138H62z"/><path fill="#7a3f10" opacity=".28" d="M330 22h148l-40 138h-84z"/><rect x="8" y="6" width="484" height="28" rx="14" fill="#f3c36d"/><path d="M8 20a14 14 0 0 0 14 14h456a14 14 0 0 0 14-14z" fill="#b8782a" opacity=".55"/><path fill="#ffd21f" d="M250 44c-26-26-70-22-66 2 3 20 40 18 66-2zM250 44c26-26 70-22 66 2-3 20-40 18-66-2z"/><path fill="#ffd21f" d="M246 46l-34 62 18-6 8 16 20-70zM254 46l34 62-18-6-8 16-20-70z"/><circle cx="250" cy="46" r="13" fill="#e0ae00"/></svg>`;
+
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+function pinta(){
+ const t=suma(()=>true),c=suma(p=>st[p.id].ok),r=LIMITE-t,act=PRODUCTOS.filter(p=>st[p.id].q),n=act.filter(p=>st[p.id].ok).length;
+ $('total').textContent=S(t);
+ $('queda').textContent=r<0?`Te pasas por ${S(-r)}`:r?`Te sobran ${S(r)}`:'Justo en S/180';
+ $('b1').style.width=Math.min(100,t/LIMITE*100)+'%';$('b2').style.width=Math.min(100,c/LIMITE*100)+'%';
+ $('sub').textContent=`En el carrito: ${n} de ${act.length} productos, ${S(c)}`;
+ let a='';
+ if(r<0){const x=PRESCINDIBLES.map(i=>PRODUCTOS.find(p=>p.id===i)).filter(p=>st[p.id].q);
+  a=`<b>Te pasas por ${S(-r)}.</b> Puedes sacar una unidad de:<div class="f">${x.map(p=>`<button data-a="menos" data-i="${p.id}">${p.n} −${S(pre(p))}</button>`).join('')}</div>`}
+ else if(r>=140){const x=PRODUCTOS.filter(p=>pre(p)<=r&&(p.id[1]==='-'||['cabello','tallarin','arveja','lenteja'].includes(p.id)));
+  if(x.length)a=`<b>Te sobran ${S(r)}.</b> Alcanza para agregar:<div class="f">${x.map(p=>`<button data-a="mas" data-i="${p.id}">${p.n} +${S(pre(p))}</button>`).join('')}</div>`}
+ $('aviso').innerHTML=a&&`<div class="w">${a}</div>`;
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filtro));
+ const ver=p=>filtro==='todo'||(st[p.id].q&&(filtro==='listo')===st[p.id].ok);
+ $('lista').innerHTML=[...new Set(PRODUCTOS.map(p=>p.g))].map(g=>{const ps=PRODUCTOS.filter(p=>p.g===g&&ver(p));return ps.length?`<h2>${g}</h2><div class="lista">${ps.map(ficha).join('')}</div>`:''}).join('')||'<p>No hay productos en esta vista.</p>';
+}
+function ficha(p){const s=st[p.id],o=op(p);
+ return `<article class="p ${s.ok?'ok':''} ${s.q?'':'off'}">${img(o)}<div class="txt"><b>${o[1]}</b><span>${o[2]}</span>${o[4]?`<span>${o[4]}</span>`:''}<div class="precio">${S(s.q?sub(p):pre(p))}${s.q>1?`<small>${S(pre(p))} c/u</small>`:''}</div></div>
+ <div class="acc">${s.q?`<div class="cant"><button data-a="menos" data-i="${p.id}" aria-label="Quitar uno de ${p.n}">−</button><b>${s.q}</b><button data-a="mas" data-i="${p.id}" aria-label="Agregar uno de ${p.n}">+</button></div><button class="mark" data-a="ok" data-i="${p.id}" aria-pressed="${s.ok}">${s.ok?'En el carrito':'Marcar'}</button>`:`<button class="mark" data-a="mas" data-i="${p.id}">Agregar</button>`}<button class="linea" data-a="abrir" data-i="${p.id}" aria-label="Cambiar ${p.n}">Cambiar</button></div></article>`}
+function abre(p){abierto=p;const s=st[p.id],q=s.q||1,t=suma(x=>x!==p);
+ $('dlg').innerHTML=`<div class="cab"><h2 id="dt">${p.n}</h2><button class="linea" data-a="cerrar">Listo</button></div>
+ <div class="pt"><label for="pt">Precio en tienda, S/</label><input id="pt" inputmode="decimal" autocomplete="off" value="${(pre(p)/100).toFixed(2)}"></div>
+ ${p.o.map(o=>{const d=q*(pre(p,o)-pre(p)),el=o[0]===s.f;return `<button class="op" data-a="elige" data-o="${o[0]}" aria-pressed="${el}">${img(o)}<span class="txt"><b>${o[1]}</b><span>${o[2]}</span>${o[4]?`<span>${o[4]}</span>`:''}</span><span class="d"><b>${S(pre(p,o))}</b>${el?'Elegido':(d?(d>0?'+':'−')+S(Math.abs(d)):'Mismo precio')+`<br>Total ${S(t+q*pre(p,o))}`}</span></button>`}).join('')}`;
+ if(!$('dlg').open)$('dlg').showModal()}
+document.addEventListener('click',e=>{
+ if(e.target===$('dlg'))return $('dlg').close();
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.f){filtro=b.dataset.f;return pinta()}
+ const a=b.dataset.a,p=PRODUCTOS.find(x=>x.id===b.dataset.i),s=p&&st[p.id];
+ if(a==='mas')s.q++;
+ else if(a==='menos'){s.q=Math.max(0,s.q-1);if(!s.q)s.ok=false}
+ else if(a==='ok')s.ok=!s.ok;
+ else if(a==='abrir')return abre(p);
+ else if(a==='cerrar')return $('dlg').close();
+ else if(a==='elige'){st[abierto.id].f=+b.dataset.o;abre(abierto)}
+ else if(b.id==='copiar'){
+  const txt=PRODUCTOS.filter(x=>st[x.id].q).map(x=>`${st[x.id].ok?'[x]':'[ ]'} ${st[x.id].q} x ${op(x)[1]} ${op(x)[2]}: ${S(sub(x))}`).join('\n')+`\nTotal: ${S(suma(()=>true))}`;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('msg').textContent='Lista copiada',()=>$('msg').textContent='No se pudo copiar');return}
+ else if(b.id==='cero'){
+  if(!seguro){b.textContent='Toca otra vez para borrar';seguro=setTimeout(()=>{seguro=null;b.textContent='Empezar de nuevo'},3500);return}
+  clearTimeout(seguro);seguro=null;b.textContent='Empezar de nuevo';st=cero()}
+ else return;
+ guarda();pinta()});
+$('dlg').addEventListener('change',e=>{if(e.target.id!=='pt')return;const v=Math.round(parseFloat(e.target.value.replace(',','.'))*100);if(v>0&&v<100000){st[abierto.id].pr[st[abierto.id].f]=v;guarda();pinta()}abre(abierto)});
+pinta();
+}
+</script>
+</body>
+</html>
