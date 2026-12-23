@@ -2,6 +2,8 @@
 
 Lista de compras para celular con presupuesto fijo de S/180: fotos, cantidades, precio real de tienda, reemplazos con la diferencia de costo y avisos cuando la cuenta se pasa o sobra saldo.
 
+Web: https://carlosm0905.github.io/canasta-navidad/
+
 ## Uso
 
 Abre `index.html` en el navegador. No necesita instalación. Las marcas se guardan en el navegador.
